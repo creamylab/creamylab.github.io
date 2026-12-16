@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="img/CreamyLab_Logo_1.PNG">
-    <link rel="preload" as="image" href="img/JungleSafari_ChocolateCaremal.jpg">
+    <link rel="preload" as="image" href="img/hero-tiered-milestone.jpg">
     <link rel="preload" as="image" href="img/Hero2.JPG">
     <title>Creamy Lab | Custom Eggless Cakes in Dayton &amp; South Brunswick, NJ</title>
 
@@ -333,31 +333,6 @@
             box-shadow: 0 6px 12px rgba(255, 107, 107, 0.4);
         }
 
-        .hero-slider-item {
-            background-size: cover;
-            /* Back to cover for immersive feel */
-            background-position: center;
-            background-repeat: no-repeat;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-
-        .hero-slider-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
-        }
-
-        .hero-slider-item.active {
-            opacity: 1;
-        }
-
         /* New Gallery Card Styles */
         .gallery-card {
             background: white;
@@ -550,31 +525,6 @@
             right: 10px;
         }
 
-        .hero-dots-container {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 0.8rem;
-            z-index: 20;
-        }
-
-        .hero-dot {
-            width: 12px;
-            height: 12px;
-            background-color: rgba(255, 255, 255, 0.4);
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .hero-dot.active {
-            background-color: white;
-            transform: scale(1.2);
-        }
-
         /* Glassmorphism Header */
         header#header {
             background: rgba(255, 251, 247, 0.9);
@@ -764,80 +714,177 @@
             background-color: #151515;
         }
 
-        /* Hero Custom Styles */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-
-        .animate-bounce-slow {
-            animation: bounce-slow 3s infinite;
-        }
-
-        @keyframes bounce-slow {
-
-            0%,
-            100% {
-                transform: translateY(-5%);
-                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-            }
-
-            50% {
-                transform: translateY(0);
-                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-            }
-        }
-
-        /* GSAP Reveal Utilities */
-        .hero-line {
-            overflow: hidden;
-            /* For text reveal mask */
-        }
-
-        /* New Hero CSS */
+        /* Hero Editorial Showcase Styles */
         .hero-text-line {
             overflow: hidden;
-        }
-
-        .mask-image-reveal {
-            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-            /* Start hidden */
-            transition: clip-path 1.5s cubic-bezier(0.19, 1, 0.22, 1);
-        }
-
-        .mask-image-reveal.revealed {
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
         }
 
         .magnetic-btn {
             position: relative;
             overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .parallax-layer {
-            will-change: transform;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
         .animate-pulse-slow {
-            animation: pulse-slow 4s ease-in-out infinite;
+            animation: pulse-slow 6s ease-in-out infinite;
         }
 
         @keyframes pulse-slow {
-
             0%,
             100% {
-                opacity: 0.5;
+                opacity: 0.55;
                 transform: scale(1);
             }
 
             50% {
-                opacity: 0.8;
-                transform: scale(1.1);
+                opacity: 0.85;
+                transform: scale(1.06);
             }
         }
 
         .status-badge {
             will-change: transform, opacity;
+        }
+
+        .hero-ambient-orb {
+            transition: background 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 900ms ease;
+            will-change: opacity, transform;
+        }
+
+        .hero-stage-perspective {
+            perspective: 1200px;
+        }
+
+        .hero-stage-tilt {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .hero-arch-ghost {
+            border: 1px solid rgba(214, 140, 69, 0.34);
+            border-radius: 10.5rem 10.5rem 2.25rem 2.25rem;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.5), rgba(255, 240, 230, 0.2));
+            pointer-events: none;
+        }
+
+        .hero-arch-frame {
+            border-radius: 10rem 10rem 2rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 28px 70px -20px rgba(88, 46, 43, 0.24),
+                0 10px 30px -12px rgba(214, 140, 69, 0.22);
+            background-color: #f6efe7;
+            transform: translateZ(0);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.045);
+            transition:
+                opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+
+        .hero-slide.is-active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .hero-stage-glare {
+            opacity: 0;
+            transition: opacity 400ms ease;
+            mix-blend-mode: soft-light;
+            pointer-events: none;
+        }
+
+        .hero-glass-surface {
+            background: rgba(253, 251, 247, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 14px 36px -10px rgba(88, 46, 43, 0.18);
+        }
+
+        @media (min-width: 1024px) {
+            .hero-depth-float {
+                transform: translateZ(34px);
+            }
+
+            .hero-depth-back {
+                transform: translate3d(12px, 12px, -24px);
+            }
+        }
+
+        .hero-caption-swap {
+            transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-caption-swap.is-swapping {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        .hero-pill-dock {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(88, 46, 43, 0.1);
+            box-shadow: 0 10px 30px -12px rgba(88, 46, 43, 0.14);
+        }
+
+        .hero-pill-indicator {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 0;
+            border-radius: 9999px;
+            background: var(--color-primary);
+            box-shadow: 0 6px 16px -4px rgba(88, 46, 43, 0.35);
+            transition:
+                transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, width;
+            pointer-events: none;
+        }
+
+        .hero-pill-btn {
+            position: relative;
+            z-index: 1;
+            color: var(--color-primary);
+            transition: color 300ms ease;
+        }
+
+        .hero-pill-btn[aria-selected="true"] {
+            color: var(--color-bg);
+        }
+
+        .hero-pill-btn:focus-visible {
+            outline: 2px solid var(--color-secondary);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-pulse-slow,
+            .hero-ambient-orb,
+            .hero-slide,
+            .hero-pill-indicator,
+            .hero-caption-swap,
+            .magnetic-btn {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .hero-anim-target {
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -856,7 +903,7 @@
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center space-x-5 lg:space-x-7">
+            <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7">
                 <a href="#about" class="nav-link text-lg font-display whitespace-nowrap">About</a>
                 <!-- Instagram Link Added Here -->
                 <a href="https://www.instagram.com/creamy.labs/" target="_blank" rel="noopener noreferrer"
@@ -877,7 +924,7 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden">
+            <button id="mobile-menu-button" class="lg:hidden" aria-label="Toggle navigation menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h10">
@@ -887,7 +934,7 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white">
             <a href="#about" class="block py-2 px-6 text-center nav-link mobile-nav-link font-display">About</a>
             <!-- Instagram Link Added Here for Mobile -->
             <a href="https://www.instagram.com/creamy.labs/" target="_blank" rel="noopener noreferrer"
@@ -910,53 +957,55 @@
 
     <main>
         <!-- Hero Section -->
-        <section id="home" class="relative min-h-[100dvh] flex items-center overflow-hidden bg-[var(--color-bg)] pt-20">
-            <!-- Dynamic Background -->
-            <div class="absolute inset-0 pointer-events-none">
-                <div
-                    class="absolute top-[-10%] right-[-10%] w-[70%] h-[70%] bg-[var(--color-secondary)]/10 blur-[150px] rounded-full">
+        <section id="home" class="relative min-h-[100dvh] flex items-center overflow-hidden bg-[var(--color-bg)] pt-24 pb-16 lg:pt-28 lg:pb-16">
+            <!-- Dynamic Studio Ambient Background & Bokeh/Gold-Leaf Particles -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div id="hero-glow-primary"
+                    class="hero-ambient-orb absolute -top-24 -right-24 w-[62%] h-[68%] rounded-full blur-[130px] animate-pulse-slow"
+                    style="background: radial-gradient(circle, rgba(214, 140, 69, 0.22) 0%, rgba(255, 240, 230, 0.08) 60%, transparent 100%);">
                 </div>
-                <div
-                    class="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[var(--color-primary)]/5 blur-[120px] rounded-full">
+                <div id="hero-glow-secondary"
+                    class="hero-ambient-orb absolute -bottom-24 -left-20 w-[55%] h-[58%] rounded-full blur-[120px]"
+                    style="background: radial-gradient(circle, rgba(88, 46, 43, 0.07) 0%, rgba(216, 67, 92, 0.08) 55%, transparent 100%);">
                 </div>
+                <canvas id="hero-gold-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-85" aria-hidden="true"></canvas>
             </div>
 
-            <div
-                class="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-center h-full">
+            <div class="container mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-12 items-center">
 
                 <!-- Content Column (Left) -->
-                <div class="lg:col-span-7 flex flex-col justify-center relative z-20 pt-10 lg:pt-0">
+                <div class="lg:col-span-6 flex flex-col justify-center relative z-20 pt-2 lg:pt-0">
                     <!-- Status Badge -->
                     <div class="hero-badge-wrapper overflow-hidden mb-6">
                         <div
-                            class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/60 border border-white/80 backdrop-blur-md shadow-sm transform translate-y-full opacity-0 status-badge">
-                            <span class="relative flex h-3 w-3">
+                            class="hero-anim-target inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/75 border border-[var(--color-primary)]/10 backdrop-blur-md shadow-sm transform translate-y-full opacity-0 status-badge">
+                            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
                                 <span
-                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                             </span>
                             <span
-                                class="text-xs font-bold tracking-widest uppercase text-[var(--color-primary)]/80 font-display">Taking
-                                Orders for <span id="dynamic-year"></span>
+                                class="text-xs font-bold tracking-[0.16em] uppercase text-[var(--color-primary)]/85 font-display">Taking
+                                Orders for <span id="dynamic-year">2026</span> &bull; Dayton, NJ</span>
                         </div>
                     </div>
 
                     <!-- Main Heading -->
                     <h1
-                        class="font-display text-5xl md:text-7xl xl:text-8xl leading-[1.12] text-[var(--color-primary)] mb-8 tracking-tight">
+                        class="font-display text-4xl sm:text-5xl md:text-6xl xl:text-[4.35rem] leading-[1.08] text-[var(--color-primary)] mb-7 tracking-tight">
                         <div class="overflow-hidden hero-text-line"><span
-                                class="block transform translate-y-full">Artisan Cakes,</span></div>
+                                class="hero-anim-target block transform translate-y-full">Artisan Cakes,</span></div>
                         <div class="overflow-hidden hero-text-line"><span
-                                class="block transform translate-y-full">Handcrafted
+                                class="hero-anim-target block transform translate-y-full xl:whitespace-nowrap">Handcrafted
                                 with</span></div>
                         <div class="overflow-hidden hero-text-line pb-4 md:pb-6">
-                            <span class="block transform translate-y-full flex items-baseline gap-4 flex-wrap">
+                            <span class="hero-anim-target block transform translate-y-full flex items-baseline gap-4 flex-wrap">
                                 <span
-                                    class="font-hand text-[var(--color-secondary)] text-6xl md:text-8xl xl:text-9xl -rotate-2 relative inline-block pb-2">
+                                    class="font-hand text-[var(--color-secondary)] text-6xl md:text-7xl xl:text-[7rem] -rotate-2 relative inline-block pb-2">
                                     Love
                                     <!-- Underline decoration -->
-                                    <svg class="absolute -bottom-1 w-full left-0 h-4 text-[var(--color-secondary)]/30"
-                                        viewBox="0 0 100 15" preserveAspectRatio="none">
+                                    <svg class="absolute -bottom-1 w-full left-0 h-4 text-[var(--color-secondary)]/35"
+                                        viewBox="0 0 100 15" preserveAspectRatio="none" aria-hidden="true">
                                         <path d="M0 10 Q 50 15 100 5" stroke="currentColor" stroke-width="3"
                                             fill="none" />
                                     </svg>
@@ -965,120 +1014,171 @@
                         </div>
                     </h1>
 
-                    <!-- Description -->
-                    <div class="max-w-xl overflow-hidden mb-10">
+                    <!-- Editorial Description -->
+                    <div class="max-w-xl overflow-hidden mb-9">
                         <p
-                            class="hero-desc text-lg md:text-xl text-[var(--color-text)]/80 leading-relaxed font-light transform translate-y-full opacity-0">
-                            Celebrate life's sweetest moments with handcrafted, 100% eggless cakes — fresh, delicious,
-                            and made with heart. </p>
+                            class="hero-desc hero-anim-target text-base sm:text-lg md:text-xl text-[var(--color-text)]/85 leading-relaxed font-normal transform translate-y-full opacity-0">
+                            Bespoke, 100% eggless designer cakes and Indian fusion desserts—from saffron Rasmalai and Mango to Pistachio and Gulab Jamun—handcrafted fresh to order in Dayton, NJ.
+                        </p>
                     </div>
 
                     <!-- CTA Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-5 hero-btns opacity-0 transform translate-y-4">
+                    <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 hero-btns hero-anim-target opacity-0 transform translate-y-4">
                         <a href="#gallery"
-                            class="group relative px-10 py-5 bg-[var(--color-primary)] text-[var(--color-surface)] rounded-full font-bold overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            class="group relative inline-flex items-center justify-center px-9 py-4 sm:py-5 bg-[var(--color-primary)] text-[var(--color-bg)] rounded-full font-bold overflow-hidden shadow-[0_16px_32px_-12px_rgba(88,46,43,0.45)] hover:shadow-[0_20px_36px_-10px_rgba(88,46,43,0.55)] transition-all duration-300 transform hover:-translate-y-1">
                             <div
-                                class="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -translate-x-full skew-x-12">
+                                class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-[var(--color-secondary)]/25 to-transparent group-hover:translate-x-full transition-transform duration-700 ease-out -translate-x-full skew-x-12">
                             </div>
-                            <span class="relative z-10 flex items-center gap-3 tracking-wide">
+                            <span class="relative z-10 flex items-center gap-3 tracking-wide text-base">
                                 Explore Our Cakes
-                                <svg class="w-5 h-5 transition-transform group-hover:rotate-45" fill="none"
-                                    stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                                 </svg>
                             </span>
                         </a>
                         <a href="#order"
-                            class="magnetic-btn group relative px-10 py-5 bg-white border border-[var(--color-primary)]/10 text-[var(--color-primary)] rounded-full font-bold shadow-lg hover:bg-[var(--color-bg)] transition-all duration-300 transform hover:-translate-y-1">
-                            <span class="relative z-10 flex items-center gap-3">
+                            class="magnetic-btn group relative inline-flex items-center justify-center px-9 py-4 sm:py-5 bg-white/90 backdrop-blur-md border border-[var(--color-primary)]/15 hover:border-[var(--color-secondary)]/60 text-[var(--color-primary)] rounded-full font-bold shadow-[0_10px_28px_-12px_rgba(88,46,43,0.18)] hover:bg-white transition-all duration-300">
+                            <span class="relative z-10 flex items-center gap-3 text-base">
                                 Craft My Cake
                                 <span
-                                    class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-125 transition-transform"></span>
+                                    class="w-2 h-2 bg-emerald-500 rounded-full group-hover:scale-125 transition-transform" aria-hidden="true"></span>
                             </span>
                         </a>
                     </div>
 
                     <!-- Trust Signals -->
-                    <div class="mt-12 flex items-center gap-8 opacity-0 hero-trust transform translate-y-4">
-                        <div class="flex -space-x-4">
-                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover"
-                                src="img/Comic_FreshVanilla.jpg" alt="User" loading="lazy">
-                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover"
-                                src="img/HalfwayToOne_Strawberry.jpg" alt="User" loading="lazy">
-                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover"
-                                src="img/HotPink_VanillaButterCream.jpg" alt="User" loading="lazy">
+                    <div class="mt-10 flex flex-wrap items-center gap-5 sm:gap-6 opacity-0 hero-trust hero-anim-target transform translate-y-4">
+                        <div class="flex -space-x-3.5 shrink-0">
+                            <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+                                src="img/Comic_FreshVanilla.jpg" alt="Custom vanilla birthday cake" loading="lazy">
+                            <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+                                src="img/HalfwayToOne_Strawberry.jpg" alt="Strawberry rosette celebration cake" loading="lazy">
+                            <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover"
+                                src="img/HotPink_VanillaButterCream.jpg" alt="Hot pink buttercream cake" loading="lazy">
                         </div>
                         <div class="flex flex-col">
-                            <div class="flex text-yellow-400 text-sm">❤️❤️❤️❤️❤️</div>
-                            <span class="text-xs font-bold text-[var(--color-text)]/60 uppercase tracking-wider">Loved
-                                by 250+ Locals in Central Jersey</span>
+                            <div class="flex items-center gap-1 text-[var(--color-secondary)]" aria-label="4.9 out of 5 stars on Google">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                <span class="ml-1.5 text-xs font-bold text-[var(--color-primary)]">4.9★ Google Rated</span>
+                            </div>
+                            <span class="text-xs font-bold text-[var(--color-text)]/65 uppercase tracking-wider mt-0.5">
+                                100% Eggless &bull; Loved by 250+ Families in Central NJ
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Visual Column (Right) - Parallax Composition -->
-                <div
-                    class="lg:col-span-5 relative h-full min-h-[600px] flex items-center justify-center lg:justify-end perspective-1000">
-                    <!-- Decor Circles -->
-                    <div
-                        class="absolute top-1/4 right-0 w-64 h-64 bg-orange-100/50 rounded-full blur-3xl -z-10 animate-pulse-slow">
-                    </div>
+                <!-- Visual Column (Right) - Interactive Editorial Cake Stage -->
+                <div class="lg:col-span-6 relative flex flex-col items-center lg:items-end">
+                    <div class="w-full max-w-[400px] sm:max-w-[435px] lg:max-w-[450px] xl:max-w-[475px] px-2 sm:px-3">
 
-                    <!-- Main Image Composition -->
-                    <div class="relative w-full max-w-lg hero-image-wrapper">
-                        <!-- Front Image Top Left Corner (Parallax Layer 1) -->
-                        <div class="absolute -top-12 -left-12 w-48 h-48 rounded-2xl overflow-hidden shadow-lg border-4 border-white transform rotate-6 parallax-layer z-30"
-                            data-speed="0.05">
-                            <img src="img/Hero2.JPG"
-                                class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
-                                alt="Detail Shot" fetchpriority="high">
-                        </div>
+                        <!-- 3D Tilt Editorial Showcase -->
+                        <div class="hero-stage-shell hero-anim-target opacity-0 transform translate-y-6 hero-stage-perspective relative">
+                            <div id="hero-stage-tilt" class="hero-stage-tilt relative">
 
-                        <!-- Main Hero Image -> Masked & Shaped -->
-                        <div
-                            class="relative z-10 w-full rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white/50 backdrop-blur-sm mask-image-reveal transform transition-transform hover:scale-[1.02] duration-700">
-                            <div class="aspect-[4/5] relative overflow-hidden">
-                                <img src="img/JungleSafari_ChocolateCaremal.jpg"
-                                    class="w-full h-full object-cover scale-110 hero-main-img" alt="Signature Cake"
-                                    fetchpriority="high">
-                                <!-- Gradient Overlay -->
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent">
+                                <!-- Architectural Ghost Arch Backdrop for Tactile Depth -->
+                                <div class="hero-arch-ghost hero-depth-back absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3" aria-hidden="true"></div>
+
+                                <!-- Floating Top Craft Badge -->
+                                <div class="hero-depth-float absolute top-4 right-3 sm:top-5 sm:-right-3 z-30 pointer-events-none">
+                                    <div class="hero-glass-surface rounded-full px-3.5 py-2 flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[var(--color-secondary)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 2l2.39 6.72L21 11l-6.61 2.28L12 20l-2.39-6.72L3 11l6.61-2.28L12 2z" />
+                                        </svg>
+                                        <span id="hero-top-badge" aria-live="polite"
+                                            class="hero-caption-swap text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[var(--color-primary)] whitespace-nowrap">
+                                            100% Eggless &bull; Handcrafted to Order
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <!-- Floating Label -->
-                                <div class="absolute bottom-6 left-6 right-6">
-                                    <div
-                                        class="bg-white/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/50">
-                                        <p class="font-display text-[var(--color-primary)] text-xl font-bold">Designer
-                                            Cake</p>
-                                        <p class="text-xs text-[var(--color-text)] uppercase tracking-wide mt-1"> Fresh
-                                            • Eggless • Delicious </p>
+                                <!-- Main Sculptural Arch Showcase Frame -->
+                                <div class="hero-arch-frame relative aspect-[4/5] w-full overflow-hidden z-10">
+                                    <figure class="hero-slide is-active m-0" data-style="tiered" aria-hidden="false">
+                                        <img src="img/hero-tiered-milestone.jpg"
+                                            alt="Three-tier ivory embossed floral eggless milestone cake adorned with crimson roses and gold pearls by Creamy Lab"
+                                            class="w-full h-full object-cover object-center" fetchpriority="high">
+                                    </figure>
+                                    <figure class="hero-slide m-0" data-style="fusion" aria-hidden="true">
+                                        <img src="img/hero-indian-fusion.jpg"
+                                            alt="Two-tier eggless Indian fusion Saffron Rasmalai and Pistachio cake with Damascus rose petals and edible gold leaf by Creamy Lab"
+                                            class="w-full h-full object-cover object-center" loading="eager">
+                                    </figure>
+                                    <figure class="hero-slide m-0" data-style="theme" aria-hidden="true">
+                                        <img src="img/hero-custom-theme.jpg"
+                                            alt="Custom two-tier eggless royal pearl buttercream cake with pink organza bow and rose-gold tiara by Creamy Lab"
+                                            class="w-full h-full object-cover object-center" loading="eager">
+                                    </figure>
+
+                                    <!-- Subtle Studio Vignette for Editorial Contrast -->
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#2a1513]/45 via-transparent to-transparent pointer-events-none z-10" aria-hidden="true"></div>
+
+                                    <!-- Dynamic Pointer Specular Light Glare -->
+                                    <div id="hero-stage-glare" class="hero-stage-glare absolute inset-0 z-10" aria-hidden="true"></div>
+                                </div>
+
+                                <!-- Floating Bottom Glassmorphic Editorial Caption -->
+                                <div class="hero-depth-float absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-5 z-30">
+                                    <div class="hero-glass-surface rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-3">
+                                        <div id="hero-caption-content" class="hero-caption-swap min-w-0" aria-live="polite">
+                                            <p id="hero-caption-eyebrow"
+                                                class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-secondary)] truncate">
+                                                Tiered Milestones
+                                            </p>
+                                            <p id="hero-caption-title"
+                                                class="font-display text-lg sm:text-xl font-bold text-[var(--color-primary)] leading-snug truncate">
+                                                Crimson Rose &amp; Ivory Atelier
+                                            </p>
+                                            <p id="hero-caption-details"
+                                                class="text-xs text-[var(--color-text)]/80 truncate mt-0.5">
+                                                Botanical relief buttercream &bull; Fresh roses &bull; Gold pearls
+                                            </p>
+                                        </div>
+                                        <a id="hero-quick-inquire" href="#order"
+                                            class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--color-primary)] text-[var(--color-bg)] flex items-center justify-center shadow-md hover:bg-[var(--color-secondary)] transition-colors duration-300"
+                                            title="Request a quote for this collection" aria-label="Request a quote for this collection">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                            </svg>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Front Image Bottom Right Corner (Parallax Layer 2) -->
-                        <div class="absolute -bottom-8 -right-8 w-40 h-40 rounded-full overflow-hidden shadow-xl border-4 border-white transform -rotate-3 parallax-layer z-20"
-                            data-speed="0.08">
-                            <img src="img/PrincessOnTheWay_Vanilla_BlueberryStrawberry.jpg"
-                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
-                                alt="Detail Shot">
+                        <!-- Interactive Style Pill Switcher -->
+                        <div class="mt-5 flex justify-center hero-pill-dock-wrapper hero-anim-target opacity-0 transform translate-y-4">
+                            <div class="hero-pill-dock relative inline-grid grid-cols-3 p-1.5 rounded-full w-full max-w-[430px]"
+                                role="tablist" aria-label="Showcase cake collections">
+                                <span id="hero-pill-indicator" class="hero-pill-indicator" aria-hidden="true"></span>
+                                <button type="button" role="tab" aria-selected="true" tabindex="0" data-style-btn="tiered"
+                                    class="hero-pill-btn py-2 px-1.5 sm:px-3.5 text-[10.5px] sm:text-xs font-bold tracking-wide rounded-full text-center whitespace-nowrap cursor-pointer">
+                                    Tiered Milestones
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-style-btn="fusion"
+                                    class="hero-pill-btn py-2 px-1.5 sm:px-3.5 text-[10.5px] sm:text-xs font-bold tracking-wide rounded-full text-center whitespace-nowrap cursor-pointer">
+                                    Indian Fusion
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-style-btn="theme"
+                                    class="hero-pill-btn py-2 px-1.5 sm:px-3.5 text-[10.5px] sm:text-xs font-bold tracking-wide rounded-full text-center whitespace-nowrap cursor-pointer">
+                                    Custom Themes
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Scroll Indicator -->
-            <div
-                class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in-up delay-1000">
-                <span
-                    class="text-[10px] uppercase tracking-[0.2em] text-[var(--color-primary)]/60 font-bold">Scroll</span>
-                <div
-                    class="w-[1px] h-12 bg-gradient-to-b from-[var(--color-primary)]/0 via-[var(--color-primary)]/30 to-[var(--color-primary)]">
-                </div>
+            <!-- Subtle Desktop Scroll Cue -->
+            <div class="hidden xl:flex absolute bottom-5 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 opacity-60 pointer-events-none" aria-hidden="true">
+                <span class="text-[10px] uppercase tracking-[0.22em] text-[var(--color-primary)]/70 font-bold">Scroll</span>
+                <div class="w-[1px] h-8 bg-gradient-to-b from-[var(--color-primary)]/40 to-transparent"></div>
             </div>
         </section>
 
@@ -2018,74 +2118,6 @@
                 });
             });
 
-            // GSAP Hero Animation Logic
-            gsap.registerPlugin(ScrollTrigger);
-
-            const tl = gsap.timeline();
-
-            // 1. Reveal Badge
-            tl.to(".hero-badge", {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: "power3.out"
-            })
-                // 2. Reveal Heading Lines (Staggered)
-                .to(".hero-line span", {
-                    y: 0,
-                    duration: 1,
-                    stagger: 0.15,
-                    ease: "power4.out"
-                }, "-=0.4")
-                // 3. Reveal Description
-                .to(".hero-desc", {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: "power3.out"
-                }, "-=0.6")
-                // 4. Reveal Buttons & Social Proof
-                .to([".hero-btns", ".hero-social-proof"], {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    stagger: 0.1,
-                    ease: "power3.out"
-                }, "-=0.6")
-                // 5. Image Entrance (Scale + Fade + Rotate adjustment)
-                .to(".hero-img-inner", {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 1.2,
-                    ease: "elastic.out(1, 0.75)"
-                }, "-=1")
-                // 6. Floating Elements
-                .to([".hero-float-badge", ".hero-sticker"], {
-                    opacity: 1,
-                    duration: 0.8,
-                    stagger: 0.2,
-                    ease: "back.out(1.7)"
-                }, "-=0.8");
-
-            // Optional: Mouse movement parallax for the image
-            const heroSection = document.getElementById('home');
-            const heroImage = document.querySelector('.hero-image');
-
-            if (heroSection && heroImage) {
-                heroSection.addEventListener('mousemove', (e) => {
-                    const x = (e.clientX / window.innerWidth - 0.5) * 20;
-                    const y = (e.clientY / window.innerHeight - 0.5) * 20;
-
-                    gsap.to(heroImage, {
-                        x: x,
-                        y: y,
-                        duration: 1,
-                        ease: "power2.out"
-                    });
-                });
-            }
-
-
             // Gallery Logic - New Grid Implementation
             const allCakeImages = [
                 { src: 'img/Sweet16_StrawberryChocolateRedVelvet.jpg', category: 'Birthday', theme: 'Sweet 16', flavor: 'Strawberry, Chocolate, & Red Velvet', desc: 'Sweet 16 never looked (or tasted) so good! 💜✨ Three tiers of pure elegance featuring a cascading floral waterfall and all the shimmer.' },
@@ -2212,115 +2244,336 @@
             }
         });
     </script>
-    <!-- Hero Animation Script -->
+    <!-- Hero Editorial Showcase & Interactive Stage Script -->
     <script>
-        document.addEventListener("DOMContentLoaded", (event) => {
-            // Dynamic Year Update
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Dynamic Year
             const yearSpan = document.getElementById('dynamic-year');
             if (yearSpan) {
                 yearSpan.textContent = new Date().getFullYear();
             }
 
-            gsap.registerPlugin(ScrollTrigger);
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-            const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            // 2. Hero Entrance Choreography
+            if (prefersReducedMotion || typeof gsap === 'undefined') {
+                document.querySelectorAll('.hero-anim-target').forEach((el) => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                });
+            } else {
+                const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-            // 1. Reveal Background Elements (Subtle)
-            // heroTl.to(".hero-image-wrapper", { opacity: 1, duration: 1 }) 
+                heroTl
+                    .to(".status-badge", { y: 0, opacity: 1, duration: 0.65 }, 0.08)
+                    .to(".hero-text-line > span", { y: 0, duration: 0.9, stagger: 0.11, ease: "power4.out" }, 0.14)
+                    .to(".hero-desc", { y: 0, opacity: 1, duration: 0.75 }, 0.42)
+                    .to([".hero-btns", ".hero-trust"], { y: 0, opacity: 1, stagger: 0.12, duration: 0.75 }, 0.54)
+                    .to(".hero-stage-shell", { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.25)
+                    .to(".hero-pill-dock-wrapper", { y: 0, opacity: 1, duration: 0.7 }, 0.65);
 
-            // 2. Reveal Status Badge
-            heroTl.to(".status-badge", {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: "back.out(1.7)"
-            }, 0.5);
+                // Magnetic secondary CTA button on desktop fine pointers
+                if (supportsFinePointer) {
+                    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+                        btn.addEventListener('mousemove', (e) => {
+                            const rect = btn.getBoundingClientRect();
+                            const x = e.clientX - rect.left - rect.width / 2;
+                            const y = e.clientY - rect.top - rect.height / 2;
+                            gsap.to(btn, { x: x * 0.2, y: y * 0.2, duration: 0.3, ease: "power2.out" });
+                        });
 
-            // 3. Staggered Text Reveal
-            heroTl.to(".hero-text-line span", {
-                y: 0,
-                duration: 1.2,
-                stagger: 0.15,
-                ease: "power4.out"
-            }, 0.8);
-
-            // 4. Description Fade Up
-            heroTl.to(".hero-desc", {
-                y: 0,
-                opacity: 1,
-                duration: 1,
-            }, 1.6);
-
-            // 5. Buttons & Trust Signals
-            heroTl.to([".hero-btns", ".hero-trust", ".hero-float-badge"], {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1
-            }, 1.8);
-
-            // 6. Image Mask Reveal
-            heroTl.add(() => {
-                const mask = document.querySelector('.mask-image-reveal');
-                if (mask) mask.classList.add('revealed');
-            }, 1);
-
-            // 7. Parallax Effect on Mouse Move
-            const heroSection = document.getElementById('home');
-            if (heroSection) {
-                heroSection.addEventListener('mousemove', (e) => {
-                    const layers = document.querySelectorAll('.parallax-layer');
-                    const x = (window.innerWidth - e.pageX * 2) / 100;
-                    const y = (window.innerHeight - e.pageY * 2) / 100;
-
-                    layers.forEach((layer) => {
-                        const speed = layer.getAttribute('data-speed') || 0.05;
-                        const xOffset = x * speed * 100;
-                        const yOffset = y * speed * 100;
-                        gsap.to(layer, {
-                            x: xOffset,
-                            y: yOffset,
-                            duration: 1,
-                            ease: "power2.out"
+                        btn.addEventListener('mouseleave', () => {
+                            gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.35)" });
                         });
                     });
+                }
+            }
+
+            // 3. Interactive Cake Style Switcher Controller
+            const HERO_STYLES = {
+                tiered: {
+                    badge: '100% Eggless • Handcrafted to Order',
+                    eyebrow: 'Tiered Milestones',
+                    title: 'Crimson Rose & Ivory Atelier',
+                    details: 'Botanical relief buttercream • Fresh roses • Gold pearls',
+                    glowPrimary: 'radial-gradient(circle, rgba(214, 140, 69, 0.24) 0%, rgba(255, 240, 230, 0.08) 60%, transparent 100%)',
+                    glowSecondary: 'radial-gradient(circle, rgba(88, 46, 43, 0.07) 0%, rgba(216, 67, 92, 0.10) 55%, transparent 100%)',
+                    presetSize: '3-Tier / Large Event (60+ servings)',
+                    presetFlavor: 'Red Velvet'
+                },
+                fusion: {
+                    badge: '100% Eggless • Signature Fusion',
+                    eyebrow: 'Indian Fusion',
+                    title: 'Saffron Rasmalai & Pistachio',
+                    details: 'Cardamom sponge • Pistachio crumble • 24k gold leaf',
+                    glowPrimary: 'radial-gradient(circle, rgba(214, 140, 69, 0.30) 0%, rgba(233, 237, 201, 0.28) 58%, transparent 100%)',
+                    glowSecondary: 'radial-gradient(circle, rgba(233, 237, 201, 0.35) 0%, rgba(214, 140, 69, 0.10) 55%, transparent 100%)',
+                    presetSize: '2-Tier Celebration Cake (35-50+ servings)',
+                    presetFlavor: 'Creamy Ras Malai'
+                },
+                theme: {
+                    badge: '100% Eggless • Bespoke Artistry',
+                    eyebrow: 'Custom Themes',
+                    title: 'Royal Pearl & Tiara Cake',
+                    details: 'Wave buttercream • Pearl organza bow • Crown topper',
+                    glowPrimary: 'radial-gradient(circle, rgba(216, 67, 92, 0.16) 0%, rgba(255, 240, 245, 0.18) 60%, transparent 100%)',
+                    glowSecondary: 'radial-gradient(circle, rgba(214, 140, 69, 0.18) 0%, rgba(216, 67, 92, 0.08) 55%, transparent 100%)',
+                    presetSize: '2-Tier Celebration Cake (35-50+ servings)',
+                    presetFlavor: 'Classic Vanilla'
+                }
+            };
+
+            const slides = Array.from(document.querySelectorAll('.hero-slide'));
+            const pillButtons = Array.from(document.querySelectorAll('[data-style-btn]'));
+            const pillIndicator = document.getElementById('hero-pill-indicator');
+            const topBadgeEl = document.getElementById('hero-top-badge');
+            const captionContentEl = document.getElementById('hero-caption-content');
+            const eyebrowEl = document.getElementById('hero-caption-eyebrow');
+            const titleEl = document.getElementById('hero-caption-title');
+            const detailsEl = document.getElementById('hero-caption-details');
+            const glowPrimaryEl = document.getElementById('hero-glow-primary');
+            const glowSecondaryEl = document.getElementById('hero-glow-secondary');
+            const quickInquireEl = document.getElementById('hero-quick-inquire');
+
+            let activeStyleKey = 'tiered';
+            let captionSwapTimer = null;
+            let hoverIntentTimer = null;
+
+            function positionPillIndicator(btn) {
+                if (!pillIndicator || !btn) return;
+                pillIndicator.style.width = `${btn.offsetWidth}px`;
+                pillIndicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+            }
+
+            function setHeroStyle(styleKey, animateCaption = true) {
+                const cfg = HERO_STYLES[styleKey];
+                if (!cfg) return;
+                activeStyleKey = styleKey;
+
+                slides.forEach((slide) => {
+                    const isMatch = slide.getAttribute('data-style') === styleKey;
+                    slide.classList.toggle('is-active', isMatch);
+                    slide.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
+                });
+
+                pillButtons.forEach((btn) => {
+                    const isSelected = btn.getAttribute('data-style-btn') === styleKey;
+                    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                    btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+                    if (isSelected) positionPillIndicator(btn);
+                });
+
+                if (glowPrimaryEl) glowPrimaryEl.style.background = cfg.glowPrimary;
+                if (glowSecondaryEl) glowSecondaryEl.style.background = cfg.glowSecondary;
+
+                const applyMetaText = () => {
+                    if (topBadgeEl) topBadgeEl.textContent = cfg.badge;
+                    if (eyebrowEl) eyebrowEl.textContent = cfg.eyebrow;
+                    if (titleEl) titleEl.textContent = cfg.title;
+                    if (detailsEl) detailsEl.textContent = cfg.details;
+                };
+
+                if (!animateCaption || prefersReducedMotion || !captionContentEl) {
+                    applyMetaText();
+                    return;
+                }
+
+                clearTimeout(captionSwapTimer);
+                captionContentEl.classList.add('is-swapping');
+                if (topBadgeEl) topBadgeEl.classList.add('is-swapping');
+                captionSwapTimer = setTimeout(() => {
+                    applyMetaText();
+                    captionContentEl.classList.remove('is-swapping');
+                    if (topBadgeEl) topBadgeEl.classList.remove('is-swapping');
+                }, 170);
+            }
+
+            pillButtons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-style-btn');
+                    if (key && key !== activeStyleKey) setHeroStyle(key, true);
+                });
+
+                if (supportsFinePointer) {
+                    btn.addEventListener('mouseenter', () => {
+                        const key = btn.getAttribute('data-style-btn');
+                        clearTimeout(hoverIntentTimer);
+                        hoverIntentTimer = setTimeout(() => {
+                            if (key && key !== activeStyleKey) setHeroStyle(key, true);
+                        }, 160);
+                    });
+                    btn.addEventListener('mouseleave', () => clearTimeout(hoverIntentTimer));
+                }
+
+                btn.addEventListener('keydown', (e) => {
+                    let nextIdx = null;
+                    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % pillButtons.length;
+                    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + pillButtons.length) % pillButtons.length;
+                    if (nextIdx !== null) {
+                        e.preventDefault();
+                        const nextBtn = pillButtons[nextIdx];
+                        nextBtn.focus();
+                        setHeroStyle(nextBtn.getAttribute('data-style-btn'), true);
+                    }
+                });
+            });
+
+            if (quickInquireEl) {
+                quickInquireEl.addEventListener('click', () => {
+                    const cfg = HERO_STYLES[activeStyleKey];
+                    if (!cfg) return;
+                    const sizeEl = document.getElementById('inq-size');
+                    const flavorEl = document.getElementById('inq-flavor');
+                    if (sizeEl && cfg.presetSize) sizeEl.value = cfg.presetSize;
+                    if (flavorEl && cfg.presetFlavor) flavorEl.value = cfg.presetFlavor;
                 });
             }
 
-            // 8. Magnetic Buttons
-            const magneticBtns = document.querySelectorAll('.magnetic-btn');
-            magneticBtns.forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-
-                    gsap.to(btn, {
-                        x: x * 0.3,
-                        y: y * 0.3,
-                        scale: 1.05,
-                        duration: 0.3
-                    });
+            const initialBtn = pillButtons.find((b) => b.getAttribute('data-style-btn') === activeStyleKey);
+            positionPillIndicator(initialBtn);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    const currentBtn = pillButtons.find((b) => b.getAttribute('data-style-btn') === activeStyleKey);
+                    positionPillIndicator(currentBtn);
                 });
-
-                btn.addEventListener('mouseleave', () => {
-                    gsap.to(btn, {
-                        x: 0,
-                        y: 0,
-                        scale: 1,
-                        duration: 0.3,
-                        ease: "elastic.out(1, 0.3)"
-                    });
-                });
+            }
+            window.addEventListener('resize', () => {
+                const currentBtn = pillButtons.find((b) => b.getAttribute('data-style-btn') === activeStyleKey);
+                positionPillIndicator(currentBtn);
             });
 
-            // 9. Initial Image Scale Down (from 1.1 to 1) for cinematic feel
-            gsap.to(".hero-main-img", {
-                scale: 1,
-                duration: 2.5,
-                ease: "power2.out",
-                delay: 1
-            });
+            // 4. Spring-Damped 3D Tilt & Specular Lighting
+            const stageTilt = document.getElementById('hero-stage-tilt');
+            const stageGlare = document.getElementById('hero-stage-glare');
+
+            if (stageTilt && supportsFinePointer && !prefersReducedMotion) {
+                let targetRx = 0, targetRy = 0;
+                let currentRx = 0, currentRy = 0;
+                let glareX = 50, glareY = 30;
+                let tiltRafId = null;
+
+                function renderTilt() {
+                    currentRx += (targetRx - currentRx) * 0.11;
+                    currentRy += (targetRy - currentRy) * 0.11;
+                    stageTilt.style.transform = `rotateX(${currentRx.toFixed(3)}deg) rotateY(${currentRy.toFixed(3)}deg)`;
+
+                    const settled = Math.abs(targetRx - currentRx) < 0.01 && Math.abs(targetRy - currentRy) < 0.01;
+                    if (settled) {
+                        currentRx = targetRx;
+                        currentRy = targetRy;
+                        stageTilt.style.transform = targetRx === 0 && targetRy === 0
+                            ? 'rotateX(0deg) rotateY(0deg)'
+                            : `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+                        tiltRafId = null;
+                        return;
+                    }
+                    tiltRafId = requestAnimationFrame(renderTilt);
+                }
+
+                function scheduleTilt() {
+                    if (!tiltRafId) tiltRafId = requestAnimationFrame(renderTilt);
+                }
+
+                stageTilt.addEventListener('mousemove', (e) => {
+                    const rect = stageTilt.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    targetRy = nx * 9;
+                    targetRx = -ny * 9;
+                    glareX = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+                    glareY = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+                    if (stageGlare) {
+                        stageGlare.style.opacity = '0.55';
+                        stageGlare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 248, 232, 0.72) 0%, rgba(214, 140, 69, 0.18) 38%, transparent 70%)`;
+                    }
+                    scheduleTilt();
+                });
+
+                stageTilt.addEventListener('mouseleave', () => {
+                    targetRx = 0;
+                    targetRy = 0;
+                    if (stageGlare) stageGlare.style.opacity = '0';
+                    scheduleTilt();
+                });
+            }
+
+            // 5. Ambient Champagne Gold-Leaf & Bokeh Particles Canvas
+            const particleCanvas = document.getElementById('hero-gold-particles');
+            const heroSection = document.getElementById('home');
+            if (particleCanvas && heroSection && !prefersReducedMotion) {
+                const ctx = particleCanvas.getContext('2d');
+                let particles = [];
+                let canvasW = 0, canvasH = 0;
+                let particleRaf = null;
+                let isHeroVisible = true;
+
+                function createParticles() {
+                    const count = window.innerWidth < 768 ? 14 : 22;
+                    particles = Array.from({ length: count }, () => ({
+                        x: Math.random() * canvasW,
+                        y: Math.random() * canvasH,
+                        r: 1.5 + Math.random() * 4.5,
+                        vy: -(0.12 + Math.random() * 0.28),
+                        vx: (Math.random() - 0.5) * 0.18,
+                        phase: Math.random() * Math.PI * 2,
+                        isBokeh: Math.random() > 0.65
+                    }));
+                }
+
+                function resizeCanvas() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    const rect = heroSection.getBoundingClientRect();
+                    canvasW = rect.width;
+                    canvasH = rect.height;
+                    particleCanvas.width = Math.round(canvasW * dpr);
+                    particleCanvas.height = Math.round(canvasH * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    createParticles();
+                }
+
+                function tickParticles() {
+                    if (!isHeroVisible) {
+                        particleRaf = null;
+                        return;
+                    }
+                    ctx.clearRect(0, 0, canvasW, canvasH);
+                    for (const p of particles) {
+                        p.y += p.vy;
+                        p.x += p.vx + Math.sin(p.phase) * 0.08;
+                        p.phase += 0.015;
+                        if (p.y < -12) {
+                            p.y = canvasH + 12;
+                            p.x = Math.random() * canvasW;
+                        }
+                        if (p.x < -12) p.x = canvasW + 12;
+                        if (p.x > canvasW + 12) p.x = -12;
+
+                        const alpha = (0.14 + 0.18 * Math.sin(p.phase)).toFixed(3);
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.isBokeh ? p.r * 2.2 : p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.isBokeh
+                            ? `rgba(214, 140, 69, ${(alpha * 0.45).toFixed(3)})`
+                            : `rgba(214, 140, 69, ${alpha})`;
+                        ctx.fill();
+                    }
+                    particleRaf = requestAnimationFrame(tickParticles);
+                }
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        isHeroVisible = entries[0].isIntersecting;
+                        if (isHeroVisible && !particleRaf) {
+                            particleRaf = requestAnimationFrame(tickParticles);
+                        }
+                    }, { threshold: 0.05 });
+                    observer.observe(heroSection);
+                }
+                particleRaf = requestAnimationFrame(tickParticles);
+            }
         });
     </script>
 
